@@ -104,8 +104,16 @@ export async function exchangeCodeForToken(
 
   if (!response.ok) {
     const error = await response.json();
+    console.error(
+      "[Instagram OAuth] Token exchange failed. Status:",
+      response.status,
+      "Body:",
+      JSON.stringify(error)
+    );
     throw new Error(
-      `Token exchange failed: ${error.error_message || JSON.stringify(error)}`
+      `Token exchange failed (${response.status}): ${
+        error.error_message || JSON.stringify(error)
+      }`
     );
   }
 
