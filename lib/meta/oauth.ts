@@ -86,18 +86,20 @@ export async function exchangeCodeForToken(
   code: string,
   redirectUri: string
 ): Promise<{ accessToken: string; userId: string }> {
-  const body = new URLSearchParams({
-    client_id: requireEnv("INSTAGRAM_APP_ID"),
-    client_secret: requireEnv("INSTAGRAM_APP_SECRET"),
-    grant_type: "authorization_code",
-    redirect_uri: redirectUri,
-    code,
-  });
+  // Meta's docs for this endpoint show the request as multipart/form-data
+  // (curl -F); sending application/x-www-form-urlencoded here gets a code
+  // rejected with "Error validating verification code" even when the code
+  // and redirect_uri are both otherwise valid.
+  const body = new FormData();
+  body.set("client_id", requireEnv("INSTAGRAM_APP_ID"));
+  body.set("client_secret", requireEnv("INSTAGRAM_APP_SECRET"));
+  body.set("grant_type", "authorization_code");
+  body.set("redirect_uri", redirectUri);
+  body.set("code", code);
 
   const response = await fetch(INSTAGRAM_TOKEN_URL, {
     method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: body.toString(),
+    body,
   });
 
   if (!response.ok) {
