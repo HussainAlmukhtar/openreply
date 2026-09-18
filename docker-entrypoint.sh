@@ -1,9 +1,15 @@
 #!/bin/sh
 set -e
 
-if [ "$ROLE" = "worker" ]; then
-  exec npm run worker
-else
-  npx prisma migrate deploy
-  exec npm start
-fi
+case "$ROLE" in
+  worker)
+    exec npm run worker
+    ;;
+  cron)
+    exec sh scripts/cron.sh
+    ;;
+  *)
+    npx prisma migrate deploy
+    exec npm start
+    ;;
+esac

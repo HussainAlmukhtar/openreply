@@ -11,3 +11,6 @@ coverage
 *.tsbuildinfo
 app/generated/prisma
 .gstack
+__tests__
+docs
+*.md
