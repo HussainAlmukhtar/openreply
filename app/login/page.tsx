@@ -7,7 +7,7 @@ const GITHUB_URL = "https://github.com/diwenne/openreply";
 const SETUP_DOCS_URL = `${GITHUB_URL}/blob/main/docs/setup.md`;
 
 export const metadata = {
-  title: "Login - OpenReply",
+  title: "Login",
   description: "Sign in to manage Instagram comment-to-DM campaigns.",
 };
 
@@ -22,25 +22,22 @@ export default async function LoginPage({
 }) {
   if (await isPublicDemoHost()) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-6">
+      <div className="flex min-h-screen items-center justify-center bg-zinc-950 px-6">
         <div className="w-full max-w-md text-center">
-          <h1 className="text-2xl font-semibold text-foreground">
-            OpenReply
-          </h1>
-          <div className="panel rounded p-8 mt-8 shadow-black/40">
-            <h2 className="text-lg font-semibold text-foreground">
+          <div className="rounded border border-zinc-800 bg-zinc-900 p-8 shadow-black/40">
+            <h2 className="text-lg font-semibold text-zinc-100">
               Sign-in is off on this demo
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
+            <p className="mt-3 text-sm leading-relaxed text-zinc-500">
               This is the public demo — it doesn&rsquo;t create real accounts
-              or send DMs. To use OpenReply for real, clone it and run your
-              own instance with your own Meta app and domain.
+              or send DMs. To use this for real, clone it and run your own
+              instance with your own Meta app and domain.
             </p>
             <a
               href={SETUP_DOCS_URL}
               target="_blank"
               rel="noreferrer"
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded bg-accent px-6 py-3.5 text-sm font-semibold text-white shadow-indigo-500/25 transition-all hover:shadow-indigo-500/30"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded bg-orange-600 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-orange-500"
             >
               Clone it yourself <span aria-hidden="true">↗</span>
             </a>
@@ -67,37 +64,34 @@ export default async function LoginPage({
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-6">
+    <div className="flex min-h-screen items-center justify-center bg-zinc-950 px-6">
       <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <h1 className="text-2xl font-semibold text-foreground">
-            OpenReply
-          </h1>
-          <p className="text-muted text-sm leading-relaxed mt-2">
-            {selectedTemplate
-              ? `Sign in to use the ${selectedTemplate.title} template.`
-              : "Sign in by email, then connect your Instagram professional account."}
+        <div className="mb-8 text-center">
+          <p className="text-sm leading-relaxed text-zinc-500">
+            Admin login
           </p>
         </div>
 
         <DemoNotice variant="panel" />
 
-        <div className="panel rounded p-8 shadow-black/40">
+        <div className="rounded border border-zinc-800 bg-zinc-900 p-8 shadow-black/40">
           {selectedTemplate && !checkEmail && (
-            <div className="mb-5 border border-accent/20 bg-accent/10 p-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-accent">
+            <div className="mb-5 border border-orange-500/20 bg-orange-500/10 p-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-orange-400">
                 Template selected
               </p>
-              <p className="mt-2 text-sm font-semibold text-foreground">
+              <p className="mt-2 text-sm font-semibold text-zinc-100">
                 {selectedTemplate.title}
               </p>
             </div>
           )}
 
           {checkEmail ? (
-            <div className="text-center py-4">
-              <h2 className="text-lg font-semibold mb-2">Check your email</h2>
-              <p className="text-sm text-muted">
+            <div className="py-4 text-center">
+              <h2 className="mb-2 text-lg font-semibold text-zinc-100">
+                Check your email
+              </h2>
+              <p className="text-sm text-zinc-500">
                 We sent you a secure sign-in link. Open it on this device to
                 continue.
               </p>
@@ -107,7 +101,7 @@ export default async function LoginPage({
               <div className="space-y-2">
                 <label
                   htmlFor="email"
-                  className="block text-sm font-medium text-foreground"
+                  className="block text-sm font-medium text-zinc-100"
                 >
                   Work email
                 </label>
@@ -118,13 +112,13 @@ export default async function LoginPage({
                   required
                   autoComplete="email"
                   placeholder="you@company.com"
-                  className="w-full px-4 py-3 rounded bg-surface border border-border text-sm text-foreground placeholder:text-zinc-500 focus:border-accent/40 focus:outline-none transition-colors"
+                  className="w-full rounded border border-zinc-800 bg-zinc-950 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-600 transition-colors focus:border-orange-500/40 focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 rounded bg-accent px-6 py-3.5 text-sm font-semibold text-white shadow-indigo-500/25 transition-all hover:shadow-indigo-500/30"
+                className="w-full inline-flex items-center justify-center gap-2 rounded bg-orange-600 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-orange-500"
               >
                 Email me a magic link
               </button>
